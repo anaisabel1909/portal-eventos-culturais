@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Eventos | Portal Cultural{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h1 class="mb-4">Eventos culturais</h1>
+
+    <div class="row">
+
+        {% for evento in eventos %}
+
+            <div class="col-md-4 mb-4">
+
+                <div class="card h-100">
+
+                    {% if evento.imagem %}
+                        <img src="{{ evento.imagem.url }}"
+                             class="card-img-top"
+                             alt="{{ evento.titulo }}">
+                    {% endif %}
+
+                    <div class="card-body">
+
+                        <span class="badge bg-secondary">
+                            {{ evento.categoria }}
+                        </span>
+
+                        <h5 class="card-title mt-2">
+                            {{ evento.titulo }}
+                        </h5>
+
+                        <p class="card-text">
+                            {{ evento.descricao|truncatewords:20 }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p>Ainda não temos eventos publicados. Volte em breve!</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

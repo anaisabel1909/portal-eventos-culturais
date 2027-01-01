@@ -25,6 +25,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path('', home, name='home'),
     path('eventos/', include('eventos.urls')),
+    path('contas/', include('contas.urls')),
 ]
 
 if settings.DEBUG:

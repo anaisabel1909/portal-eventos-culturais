@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ evento.titulo }} | Portal Cultural{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h1>{{ evento.titulo }}</h1>
+
+    <span class="badge bg-secondary">
+        {{ evento.categoria }}
+    </span>
+
+    <p class="mt-4">
+        {{ evento.descricao }}
+    </p>
+
+    <h2 class="mt-5 mb-3">Sessões disponíveis</h2>
+
+    {% for sessao in sessoes %}
+
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">
+                    {{ sessao.data|date:"d/m/Y" }}
+                </h5>
+
+                <p class="card-text">
+                    Horário: {{ sessao.horario|time:"H:i" }}<br>
+                    Local: {{ sessao.local }}<br>
+                    Vagas: {{ sessao.vagas }}
+                </p>
+            </div>
+        </div>
+
+    {% empty %}
+
+        <p>Não há sessões disponíveis para este evento no momento.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -13,32 +13,35 @@
         {% for evento in eventos %}
 
             <div class="col-md-4 mb-4">
+                <a href="{% url 'eventos:detalhe_evento' evento.id %}"
+   class="text-decoration-none text-dark">
 
-                <div class="card h-100">
+                    <div class="card h-100">
 
-                    {% if evento.imagem %}
-                        <img src="{{ evento.imagem.url }}"
-                             class="card-img-top"
-                             alt="{{ evento.titulo }}">
-                    {% endif %}
+                        {% if evento.imagem %}
+                            <img src="{{ evento.imagem.url }}"
+                                class="card-img-top"
+                                alt="{{ evento.titulo }}">
+                        {% endif %}
 
-                    <div class="card-body">
+                        <div class="card-body">
 
-                        <span class="badge bg-secondary">
-                            {{ evento.categoria }}
-                        </span>
+                            <span class="badge bg-secondary">
+                                {{ evento.categoria }}
+                            </span>
 
-                        <h5 class="card-title mt-2">
-                            {{ evento.titulo }}
-                        </h5>
+                            <h5 class="card-title mt-2">
+                                {{ evento.titulo }}
+                            </h5>
 
-                        <p class="card-text">
-                            {{ evento.descricao|truncatewords:20 }}
-                        </p>
+                            <p class="card-text">
+                                {{ evento.descricao|truncatewords:20 }}
+                            </p>
+
+                        </div>
 
                     </div>
-
-                </div>
+                </a>
 
             </div>
 

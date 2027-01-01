@@ -29,14 +29,41 @@
                     <li class="nav-item">
                         <a class="nav-link" href="/">Início</a>
                     </li>
+
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'eventos:lista_eventos' %}">
                             Eventos
                         </a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Entrar</a>
-                    </li>
+
+                    {% if user.is_authenticated %}
+                        <li class="nav-item">
+                            <span class="nav-link">
+                                Olá, {{ user.username }}!
+                            </span>
+                        </li>
+
+                        <li class="nav-item">
+                            <form method="POST" action="{% url 'contas:logout' %}">
+                                {% csrf_token %}
+                                <button type="submit" class="nav-link">
+                                    Sair
+                                </button>
+                            </form>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'contas:login' %}">
+                                Entrar
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'contas:cadastro' %}">
+                                Cadastrar
+                            </a>
+                        </li>
+                    {% endif %}
                 </ul>
             </div>
         </div>

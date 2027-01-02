@@ -26,6 +26,7 @@ urlpatterns = [
     path('', home, name='home'),
     path('eventos/', include('eventos.urls')),
     path('contas/', include('contas.urls')),
+    path('inscricoes/', include('inscricoes.urls')),
 ]
 
 if settings.DEBUG:
